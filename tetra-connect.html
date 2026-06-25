@@ -58,24 +58,19 @@
         <div class="collapse navbar-collapse" id="navbarsExampleDefault">
             <ul class="navbar-nav ml-auto">
                 <li class="nav-item">
-                    <a class="nav-link page-scroll" href="index.html#header">HOME</a>
+                    <a class="nav-link page-scroll" href="index.html">HOME</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link page-scroll" href="index.html#about">ABOUT</a>
-                </li>
-                <!-- Dropdown Menu -->          
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle page-scroll" href="index.html#products" id="navbarDropdown" role="button" aria-haspopup="true" aria-expanded="false">PRODUCTS &amp; SERVICES</a>
-                    <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                        <a class="dropdown-item" href="tetra-connect.html"><span class="item-text">TETRA CONNECT</span></a>
-                    </div>
-                </li>
-                <!-- end of dropdown menu -->
-                <li class="nav-item">
-                    <a class="nav-link page-scroll" href="index.html#work">WORK</a>
+                    <a class="nav-link page-scroll" href="#features">OVERVIEW</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link page-scroll" href="index.html#team">TEAM</a>
+                    <a class="nav-link page-scroll" href="#architecture">ARCHITECTURE</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link page-scroll" href="#data-flow">DATA FLOW</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link page-scroll" href="#benefits">BENEFITS</a>
                 </li>
             </ul>
             <span class="nav-item social-icons">
@@ -130,6 +125,10 @@
                                 <i class="fas fa-check"></i>
                                 <div class="media-body"><strong>Scalable:</strong> Cloud-native microservices built for modern infrastructure.</div>
                             </li>
+                            <li class="media">
+                                <i class="fas fa-check"></i>
+                                <div class="media-body"><strong>Production-Ready:</strong> Built-in observability (Prometheus, Zipkin) and health checks.</div>
+                            </li>
                         </ul>
                     </div>
                 </div>
@@ -144,7 +143,7 @@
 
 
     <!-- Architecture / Services -->
-    <div id="architecture" class="cards-1">
+    <div id="architecture" class="cards-1 text-center">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
@@ -153,10 +152,9 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-lg-12">
-                    
-                    <!-- Card -->
-                    <div class="card">
+                <!-- Card -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 mx-auto" style="display: inline-block; float: none;">
                         <span class="fa-stack">
                             <span class="hexagon"></span>
                             <i class="fas fa-search fa-stack-1x"></i>
@@ -166,9 +164,11 @@
                             <p>Executes fuzzy search queries and returns ranked, scored results via REST APIs using JSON or Protobuf.</p>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Card -->
-                    <div class="card">
+                <!-- Card -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 mx-auto" style="display: inline-block; float: none;">
                         <span class="fa-stack">
                             <span class="hexagon"></span>
                             <i class="fas fa-database fa-stack-1x"></i>
@@ -178,9 +178,11 @@
                             <p>Seamlessly synchronises data from MySQL, PostgreSQL, and more to build optimised search indexes.</p>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Card -->
-                    <div class="card">
+                <!-- Card -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 mx-auto" style="display: inline-block; float: none;">
                         <span class="fa-stack">
                             <span class="hexagon"></span>
                             <i class="fas fa-chart-line fa-stack-1x"></i>
@@ -190,7 +192,67 @@
                             <p>Advanced multi-algorithm engine that ranks results to ensure the most relevant matches appear first.</p>
                         </div>
                     </div>
+                </div>
 
+                <!-- Card -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 mx-auto" style="display: inline-block; float: none;">
+                        <span class="fa-stack">
+                            <span class="hexagon"></span>
+                            <i class="fas fa-desktop fa-stack-1x"></i>
+                        </span>
+                        <div class="card-body">
+                            <h4 class="card-title">User Interface</h4>
+                            <p>Web-based console for ad-hoc searches, configuration validation, and testing search behavior.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Data Flow -->
+    <div id="data-flow" class="basic-1 bg-gray">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title">DATA FLOW</div>
+                    <h2>How It Works</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="text-container">
+                        <h3>Ingestion Process</h3>
+                        <p>The Ingestion Service connects to your databases (MySQL, PostgreSQL, etc.), reads person records, and builds optimised search indexes.</p>
+                        <ul class="list-unstyled li-space-lg">
+                            <li class="media">
+                                <i class="fas fa-arrow-right"></i>
+                                <div class="media-body"><strong>Shared Storage:</strong> Indexes are written to NFS/EFS for instant availability to all search instances.</div>
+                            </li>
+                            <li class="media">
+                                <i class="fas fa-arrow-right"></i>
+                                <div class="media-body"><strong>Sync Modes:</strong> Support for both full refreshes and incremental synchronisation.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-container">
+                        <h3>Search Workflow</h3>
+                        <p>When a search is requested via the REST API, the Search Service coordinates a multi-step resolution process.</p>
+                        <ul class="list-unstyled li-space-lg">
+                            <li class="media">
+                                <i class="fas fa-arrow-right"></i>
+                                <div class="media-body"><strong>Fuzzy Execution:</strong> Executes searches across high-performance indexes.</div>
+                            </li>
+                            <li class="media">
+                                <i class="fas fa-arrow-right"></i>
+                                <div class="media-body"><strong>Scoring & Ranking:</strong> Calculates match scores and ranks results by relevance.</div>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -252,6 +314,26 @@
     </div>
 
 
+    <!-- Getting Started -->
+    <div id="get-started" class="basic-1">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title">GETTING STARTED</div>
+                    <h2>Full Documentation</h2>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-12">
+                    <div class="text-center">
+                        <a class="btn-solid-lg" href="https://tetra-connect-releases.github.io/documentation/" target="_blank">LATEST DOCUMENTATION</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
     <!-- Footer -->
     <div class="footer">
         <div class="container">
@@ -261,6 +343,7 @@
                         <h4>Where to find us</h4>
                         <ul class="list-unstyled li-space-lg">
                             <li class="address"><i class="fas fa-map-marker-alt"> <a href="https://maps.app.goo.gl/DXVAGaPwZJxM5FWW8">16 Gordon St, Glasgow, G1 3PU</a></i></li>
+                            <li class="email"><i class="fas fa-envelope"> <a href="mailto:support@tetratechnology.co.uk">support@tetratechnology.co.uk</a></i></li>
                         </ul>
                     </div>
                 </div>
