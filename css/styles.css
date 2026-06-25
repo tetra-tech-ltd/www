@@ -1808,6 +1808,11 @@ a:hover.back-to-top {
 	padding-bottom: 4rem;
 }
 
+/* Scroll margin for fixed navbar */
+#features, #architecture, #benefits, #about, #products, #work, #team, #callMe {
+    scroll-margin-top: 90px;
+}
+
 .ex-basic-2 h3 {
 	margin-bottom: 1rem;
 }
