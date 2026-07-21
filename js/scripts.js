@@ -35,9 +35,13 @@
 	$(function() {
 		$(document).on('click', 'a.page-scroll', function(event) {
 			var $anchor = $(this);
+			var offset = 90; // Offset for fixed navbar
 			$('html, body').stop().animate({
-				scrollTop: $($anchor.attr('href')).offset().top
-			}, 600, 'easeInOutExpo');
+				scrollTop: $($anchor.attr('href')).offset().top - offset
+			}, 600, 'easeInOutExpo', function() {
+				// Refresh scrollspy to ensure correct highlighting after animation
+				$('body').scrollspy('refresh');
+			});
 			event.preventDefault();
 		});
 	});
